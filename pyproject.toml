@@ -16,3 +16,7 @@ dependencies = [
     "requests>=2.32.5",
     "tqdm>=4.67.3",
 ]
+
+[tool.uv]
+required-version = ">=0.13.4"
+exclude-newer = "7 days"
