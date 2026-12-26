@@ -13,7 +13,7 @@ jobs:
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v4.4.0
 
             - name: Set up Python with uv
               uses: astral-sh/setup-uv@v10.4.2
@@ -43,7 +43,7 @@ jobs:
                   uv run python python/02_push_to_postgres.py
 
             - name: Commit and push changes
-              uses: stefanzweifel/git-auto-commit-action@v5
+              uses: stefanzweifel/git-auto-commit-action@v5.2.0
               with:
                   commit_message: "chore: refresh data from Airtable [skip ci]"
                   file_pattern: "public/data/*.json"
