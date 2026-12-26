@@ -13,15 +13,16 @@ jobs:
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v4.4.0
 
             - name: Set up Python with uv
-              uses: astral-sh/setup-uv@v6
+              uses: astral-sh/setup-uv@v10.4.2
               with:
-                  enable-cache: true
+                  version: latest-known
+                  require-checksums: true
 
             - name: Install dependencies from lockfile
-              run: uv sync --frozen
+              run: uv sync --locked
 
             - name: Fetch data from Airtable
               env:
@@ -40,10 +41,10 @@ jobs:
                   AZURE_POSTGRES_USER: ${{ secrets.AZURE_POSTGRES_USER }}
                   AZURE_POSTGRES_PASSWORD: ${{ secrets.AZURE_POSTGRES_PASSWORD }}
               run: |
-                  uv run python python/02_push_to_postgres.py
+                  uv run --locked python python/02_push_to_postgres.py
 
             - name: Commit and push changes
-              uses: stefanzweifel/git-auto-commit-action@v5
+              uses: stefanzweifel/git-auto-commit-action@v5.2.0
               with:
                   commit_message: "chore: refresh data from Airtable [skip ci]"
                   file_pattern: "public/data/*.json"
